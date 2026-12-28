@@ -1,9 +1,10 @@
 # Trikon
 
-**Three-way settlement reconciliation for Razorpay merchants.** Trikon reconciles a
-merchant's order ledger against Razorpay settlement recon rows against bank statement
-credits in one pass, reports a measured match rate, and produces an honest list of the
-records it refused to resolve.
+Trikon checks whether a merchant’s orders, Razorpay settlements and bank credits agree. It matches records across all three sources and sends ambiguous cases to a review queue.
+
+**Example** — A ₹1,000 bank credit could cover settlements of ₹600 + ₹400 or ₹700 + ₹300. If the available evidence cannot distinguish them, Trikon leaves the credit unresolved. This keeps a plausible guess out of the reconciled ledger.
+
+[Run a synthetic batch](#quick-start) · [Inspect the assignment algorithm](trikon/assign.py) · [Review ambiguity tests](tests/test_core.py) · [Architecture](ARCHITECTURE.md)
 
 Built for **Razorpay AI Buildathon 2026, Track 04 — AI Finance Controller**.
 
