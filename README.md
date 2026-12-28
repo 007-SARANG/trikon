@@ -12,6 +12,35 @@ Built for **Razorpay AI Buildathon 2026, Track 04 — AI Finance Controller**.
 
 ---
 
+## From three ledgers to a review queue
+
+```mermaid
+flowchart TD
+    O[Merchant orders] --> P[Score and assign order links]
+    R[Payment recon rows] --> P
+    R --> S[Group rows by settlement]
+    S --> B[Match credits and settlement sums]
+    C[Bank credits] --> B
+    P --> X[Check fees, timing and missing records]
+    B --> X
+    X --> A[Reconciled cash position]
+    X --> Q[Exceptions for review]
+    style A fill:#dcfce7,stroke:#15803d,color:#14532d
+    style Q fill:#fef3c7,stroke:#b45309,color:#78350f
+```
+
+### A 300-record synthetic run
+
+After [setup](#quick-start), run `python -m trikon.cli run --orders 120 --exceptions 3 --cash`. The default seed of 42 produced 120 orders, 131 recon rows, 26 settlements and 23 bank credits.
+
+```text
+Expected links recovered                  Matched    Missed
+Orders → payments      ███████████████████░   103/108      5
+Settlements → bank     █████████████████░░░    20/23       3
+```
+
+**123 of 131 expected links recovered · 0 false matches.** The second stage missed a larger share of its links. Review the [assignment rules](trikon/assign.py) alongside the [pipeline](trikon/pipeline.py) to see where ambiguous evidence can leave a link unresolved. This small demo uses a different batch size from the benchmark below.
+
 ## The headline
 
 Measured on a 19,708-record batch with 41 deliberately injected defects, no tuning to the
