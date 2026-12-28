@@ -12,6 +12,14 @@ Built for **Razorpay AI Buildathon 2026, Track 04 — AI Finance Controller**.
 
 ---
 
+## Browser demo
+
+[![Trikon dashboard showing a reconciliation, missing bank credit and cash position](Trikon-browser.gif)](Trikon-browser.gif)
+
+With 120 synthetic orders and seed 42, Trikon matches **123 of 131 expected links**. Open **Exceptions** to inspect the missing ₹48,769.63 bank credit, then **Cash position** to see which funds are still in flight.
+
+[Download the MP4 recording](Trikon-browser.mp4?raw=true) · [Open the full-size GIF](Trikon-browser.gif)
+
 ## Reconcile a synthetic batch
 
 [![Trikon matching results, exception queue and cash exposure](Trikon-demo.gif)](Trikon-demo.gif)
