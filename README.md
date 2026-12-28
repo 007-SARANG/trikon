@@ -12,6 +12,12 @@ Built for **Razorpay AI Buildathon 2026, Track 04 — AI Finance Controller**.
 
 ---
 
+## Reconcile a synthetic batch
+
+[![Trikon matching results, exception queue and cash exposure](Trikon-demo.gif)](Trikon-demo.gif)
+
+This terminal recording summarizes a live CLI run on 300 synthetic records. See which exceptions need review after 123 links are matched and how much cash is in flight, disputed or stuck in failed settlements. [Reproduce the run](#a-300-record-synthetic-run).
+
 ## From three ledgers to a review queue
 
 ```mermaid
